@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  [INPUT]: 不依赖任何外部资源。样式内联，站点图标是 data URI 里的 SVG，卡片印章是文字。只用绝对地址链接三个游戏
+  [OUTPUT]: 棋乐园入口页：标题、三张游戏卡片（沙场点兵、楚河汉界、围起来）、页脚
+  [POS]: 本仓库唯一的源文件。三个游戏左上角的朱印用绝对地址链回本页，构成系列的环
+  [PROTOCOL]: Update this header on change, then check CLAUDE.md
+-->
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
@@ -24,6 +30,7 @@
       body {
         display: grid;
         place-items: center;
+        min-height: 100dvh;
         padding: 24px 16px 40px;
         background:
           radial-gradient(1100px 500px at 50% -10%, rgba(90, 29, 20, 0.55), transparent 70%),
@@ -39,7 +46,7 @@
         letter-spacing: 0.22em;
         text-indent: 0.22em;
       }
-      header p { margin: 0; color: var(--muted); font-size: 15px; }
+      header p { margin: 0; color: var(--muted); font-size: 15px; text-wrap: balance; }
       header .rule {
         width: min(320px, 60vw);
         height: 1px;
@@ -100,14 +107,16 @@
       .game:hover .go { transform: scale(1.04); }
       .go { transition: transform 0.3s var(--ease); }
 
-      footer { margin-top: 30px; color: var(--faint, #a69379); font-size: 12px; }
+      footer { margin-top: 30px; color: var(--faint, #a69379); font-size: 12px; line-height: 1.7; }
+      footer p { margin: 0; text-wrap: balance; }
+      footer .grown-note { margin-top: 6px; opacity: 0.75; }
     </style>
   </head>
   <body>
     <main>
       <header>
         <h1>棋 乐 园</h1>
-        <p>桌上有两支会自己下棋的小军队，也欢迎你来当将军！</p>
+        <p>三张棋桌，棋子自己会下，你也来下一盘吧！</p>
         <div class="rule"></div>
       </header>
 
@@ -134,7 +143,10 @@
         </a>
       </div>
 
-      <footer>适合一年级小朋友 · 打开就能玩，不用安装任何东西 · 棋盘都是 3D 的哦</footer>
+      <footer>
+        <p>适合一年级小朋友 · 打开就能玩，不用安装任何东西 · 棋盘都是 3D 的哦</p>
+        <p class="grown-note">陪下的大人：种子、重演这些设置在每个游戏的「大人用的设置」里 · 点左上角的印章回到这里</p>
+      </footer>
     </main>
   </body>
 </html>
